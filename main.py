@@ -29,8 +29,9 @@ def main() -> int:
         raise ValueError(
             f"review is {len(REVIEW)} characters, outside the 1-130 limit"
         )
-    if not REVIEW.strip():
-        raise ValueError("review is blank")
+    words = REVIEW.split()
+    if not 15 <= len(words) <= 25:
+        raise ValueError(f"review is {len(words)} words, outside the ~20-word brief")
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     tmp = TARGET.with_name(TARGET.name + ".tmp")
     tmp.write_text(REVIEW, encoding="utf-8")

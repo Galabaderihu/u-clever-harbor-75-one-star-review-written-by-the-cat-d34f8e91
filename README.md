@@ -22,4 +22,6 @@ the joke: the cat, not the human, owns the place.
 ## How it is built
 
 `main.py` writes the finished review to `/output/entry.txt`
-(deterministic: no network, no clock, no randomness).
+(deterministic: no network, no clock, no randomness). Before writing
+it checks the review against the brief: 1–130 characters and roughly
+20 words, so the entry can never drift outside the rules.
